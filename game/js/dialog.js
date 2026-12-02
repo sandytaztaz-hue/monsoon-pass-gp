@@ -1,5 +1,6 @@
 // MONSOON PASS GP — dialog.js
 // Driver dialog box, radio ticker, and the driver log / notebook.
+// Ticker is static and fitted to the strip (never scrolled off-screen).
 MPG.say = function (st, who, text, secs) {
   st.dialog = { who: who, text: text };
   st.dialogT = secs || 3;
@@ -34,9 +35,17 @@ MPG.drawTicker = function (ctx, st, t) {
   var line = MPG.RAKA_LINES[st.tickerIdx];
   ctx.fillStyle = 'rgba(8,12,20,0.85)';
   ctx.fillRect(0, MPG.H - 34, MPG.W, 34);
-  ctx.fillStyle = '#ffd94d'; ctx.font = 'bold 15px sans-serif'; ctx.textAlign = 'left';
-  var scroll = (t * 60) % (MPG.W + 500);
-  ctx.fillText(line, MPG.W - scroll, MPG.H - 12);
+  // Static ticker: the whole line is measured and shrunk until it fits
+  // inside the strip, then centred — it never scrolls off the right edge.
+  var size = 15, pad = 24;
+  ctx.textAlign = 'left';
+  do {
+    ctx.font = 'bold ' + size + 'px sans-serif';
+    if (ctx.measureText(line).width <= MPG.W - pad * 2) break;
+    size -= 1;
+  } while (size > 9);
+  ctx.fillStyle = '#ffd94d';
+  ctx.fillText(line, (MPG.W - ctx.measureText(line).width) / 2, MPG.H - 12);
   ctx.fillStyle = '#0f7ad6'; ctx.fillRect(0, MPG.H - 34, 10, 34);
 };
 

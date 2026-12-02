@@ -148,9 +148,11 @@ MPG.renderRace = function (ctx, S, t) {
       MPG.drawCar(ctx, rx, ry, carW, rv.color, rv.dark, false, stage.rain > 0.3);
     }
   }
-  // Player car, bottom centre, with spray in the wet.
+  // Player car, bottom centre, with spray in the wet. Anchored at H-72 so
+  // the whole sprite — spoiler to shadow and spray — sits above the 34px
+  // radio ticker strip with a small margin, never clipped at the edge.
   var sprayAmt = (stage.rain > 0.3 ? 0.6 : 0) + (st.player.surgeTime > 0 ? 0.8 : 0);
-  MPG.drawCar(ctx, MPG.W / 2, MPG.H - 42, 215, '#0fd6c1', '#0a8f82', true, sprayAmt > 0);
+  MPG.drawCar(ctx, MPG.W / 2, MPG.H - 72, 215, '#0fd6c1', '#0a8f82', true, sprayAmt > 0);
   if (sprayAmt > 0) MPG.drawSpray(ctx, sprayAmt, t);
   // Weather overlays.
   var rainNow = stage.rain + (st.player.inRainCell ? 0.45 : 0);
@@ -205,7 +207,7 @@ MPG.drawHUD = function (ctx, S, t) {
   // Rain cell banner
   MPG.drawRainCellBanner(ctx, p.inRainCell, !!MPG.S.owned.wipers);
   // Bottom-right: boost meter + draft chain + fuel (clear of the dialog box
-  // bottom-left and of the player car bottom-centre).
+  // bottom-left and of the player car bottom-centre, anchored at H-72).
   var bx = MPG.W - 430, by = MPG.H - 96, bw = 380, bh = 20;
   ctx.fillStyle = 'rgba(8,12,20,0.85)'; ctx.fillRect(bx - 10, by - 30, bw + 20, 62);
   ctx.fillStyle = '#222'; ctx.fillRect(bx, by, bw, bh);
