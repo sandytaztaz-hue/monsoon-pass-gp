@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monsoon Pass GP — 6 stages, 8 drivers, 3 laps, 1 storm</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #14181f; height: 100%; }
+  body { display: flex; align-items: center; justify-content: center; min-height: 100vh; }
+  #wrap { width: 1280px; max-width: 100vw; }
+  canvas { display: block; width: 100%; height: auto; background: #14181f; }
+  #help { color: #aaa; font: 13px sans-serif; text-align: center; padding: 8px; }
+  #help b { color: #fff; }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="game" width="1280" height="720"></canvas>
+  <div id="help"><b>MONSOON PASS GP</b> — UP/W accelerate · DOWN/S brake · LEFT/RIGHT steer · SPACE Monsoon Surge · P pause · M mute · Click buttons to play. Draft 3 rivals to arm the surge. Rain cells fill boost twice as fast.</div>
+</div>
+<script src="js/data.js"></script>
+<script src="js/track.js"></script>
+<script src="js/render.js"></script>
+<script src="js/cars.js"></script>
+<script src="js/weather.js"></script>
+<script src="js/dialog.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/screens.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
